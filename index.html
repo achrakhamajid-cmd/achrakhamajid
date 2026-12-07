@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio | Achmad Rakha Majid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E9EFF3;--ink:#12303B;--steel:#3A6EA5;--signal:#FF6B2C;--card:#fff;--mute:#587380;--line:rgba(18,48,59,.14);
+--head:'Bricolage Grotesque',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif}
+[data-theme=dark]{--paper:#0F2229;--ink:#E6EEF2;--card:#173540;--mute:#9DB4BF;--steel:#7FB0E3;--line:rgba(230,238,242,.16)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--body);transition:background .3s,color .3s;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--signal);z-index:30}
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:0;left:0;top:0;
+background:radial-gradient(circle,rgba(255,107,44,.16),transparent 65%);transform:translate(-50%,-50%)}
+main,nav,footer{position:relative;z-index:1}
+
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
+nav b{font:800 21px var(--head)}
+nav .links{display:flex;align-items:center;gap:22px}
+nav a{text-decoration:none;font-weight:500;color:var(--mute)}
+nav a:hover{color:var(--signal)}
+#theme{border:2px solid var(--line);background:var(--card);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:17px}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:60px 0 70px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:500;margin-bottom:20px}
+.badge i{width:9px;height:9px;border-radius:50%;background:#2BB673;box-shadow:0 0 0 0 rgba(43,182,115,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(43,182,115,0)}100%{box-shadow:0 0 0 0 rgba(43,182,115,0)}}
+.hero h1{font:800 clamp(42px,7.4vw,82px)/1 var(--head);letter-spacing:-.035em}
+.role{font:500 22px var(--head);color:var(--steel);margin:18px 0 10px;min-height:1.5em}
+.role span{border-right:3px solid var(--signal);padding-right:4px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{border-color:transparent}}
+.lead{max-width:46ch;color:var(--mute)}
+.btns{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:500;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.main{background:var(--signal);color:#fff;box-shadow:0 8px 20px rgba(255,107,44,.35)}
+.btn.alt{border:2px solid var(--ink)}
+.btn:hover{transform:translateY(-3px)}
+
+.stage{position:relative;aspect-ratio:1;width:100%;max-width:450px;margin:0 auto;touch-action:none}
+.blob{position:absolute;inset:5%;background:linear-gradient(135deg,var(--steel),var(--signal));border-radius:42% 58% 63% 37%/45% 38% 62% 55%;animation:morph 9s ease-in-out infinite;opacity:.92}
+.ring{position:absolute;inset:-2%;border:2px dashed var(--line);border-radius:50%;animation:spin 40s linear infinite}
+@keyframes morph{50%{border-radius:60% 40% 38% 62%/58% 60% 40% 42%;transform:rotate(8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{position:absolute;inset:14%;perspective:700px}
+.frame{width:100%;height:100%;border-radius:36% 64% 52% 48%/48% 40% 60% 52%;overflow:hidden;background:var(--card);box-shadow:0 26px 50px rgba(18,48,59,.35);transition:transform .15s ease-out;display:grid;place-items:center;font:800 90px var(--head);color:var(--signal)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;padding:8px 15px;background:var(--card);border-radius:999px;font:500 14px var(--head);box-shadow:0 8px 18px rgba(18,48,59,.25);cursor:grab;user-select:none;border:2px solid var(--signal);z-index:2}
+.chip:active{cursor:grabbing}
+.hint{text-align:center;font-size:14px;color:var(--mute);margin-top:6px}
+
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;background:var(--card)}
+.track{display:flex;gap:44px;width:max-content;animation:slide 28s linear infinite;font:800 26px var(--head);color:var(--mute)}
+.track span:nth-child(3n){color:var(--signal)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:76px 0 20px}
+h2{font:800 clamp(30px,4.4vw,44px)/1.1 var(--head);letter-spacing:-.02em;margin-bottom:10px}
+.sub{color:var(--mute);margin-bottom:32px;max-width:56ch}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:36px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat b{display:block;font:800 36px var(--head);color:var(--signal)}
+.stat span{font-size:14px;color:var(--mute)}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.skills span{padding:8px 16px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:15px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .15s ease-out,box-shadow .25s;box-shadow:0 4px 14px rgba(18,48,59,.1)}
+.card:hover{box-shadow:0 22px 40px rgba(18,48,59,.22)}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;display:grid;place-items:center;font:800 60px var(--head);color:#fff;background:var(--steel)}
+.card:nth-child(2) .thumb{background:var(--signal)}
+.card:nth-child(3) .thumb{background:var(--ink);color:var(--paper)}
+.card.wide .thumb{aspect-ratio:auto;min-height:280px}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.thumb.contain img{object-fit:contain;background:#fff}
+.media{display:flex;flex-direction:column}
+.media .thumb{flex:1}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px;background:var(--card)}
+.mini img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;cursor:zoom-in;transition:transform .2s,opacity .2s;opacity:.88}
+.mini img:hover{transform:translateY(-3px);opacity:1}
+.thumb .zoom{position:absolute;right:12px;bottom:12px;background:rgba(10,25,32,.7);color:#fff;font-size:13px;padding:5px 12px;border-radius:999px;pointer-events:none}
+.info{padding:22px 24px 26px;align-self:center}
+.info h3{font:700 22px/1.2 var(--head)}
+.info p{color:var(--mute);margin:8px 0 12px;font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:13px;font-weight:500;color:var(--steel);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.info a{display:inline-block;margin-top:14px;color:var(--signal);font-weight:500}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.gal figure{margin:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.gal figure:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(18,48,59,.2)}
+.gal .ph{overflow:hidden}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in;transition:transform .45s}
+.gal figure:hover img{transform:scale(1.07)}
+.gal figcaption{padding:10px 14px 12px;font-size:14.5px;color:var(--mute)}
+.gal figcaption b{display:block;color:var(--ink);font:700 16px var(--head)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .2s,box-shadow .2s}
+.svc article:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(18,48,59,.2)}
+.svc .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:25px;background:var(--signal);margin-bottom:14px}
+.svc h3{font:700 20px var(--head);margin-bottom:6px}
+.svc p{color:var(--mute);font-size:15.5px}
+.svc-cta{margin-top:28px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.cols h3{font:700 22px var(--head);margin:0 0 18px}
+.tl{border-left:3px solid var(--line);margin-left:8px;padding-left:28px}
+.tl div{position:relative;padding-bottom:26px}
+.tl div::before{content:"";position:absolute;left:-38px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--signal);border:3px solid var(--paper)}
+.tl b{font:700 19px var(--head)}
+.tl small{display:block;color:var(--steel);font-weight:500}
+.tl p{color:var(--mute);font-size:15.5px}
+
+.contact{text-align:center;padding-bottom:70px}
+.contact a.big{font:800 clamp(24px,5.2vw,48px) var(--head);text-decoration:none;border-bottom:4px solid var(--signal);word-break:break-all}
+.social{margin-top:26px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.social a{padding:9px 20px;border:2px solid var(--line);border-radius:999px;text-decoration:none;font-weight:500;background:var(--card)}
+.social a:hover{border-color:var(--signal);color:var(--signal)}
+footer{padding:28px 0;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.on{opacity:1;transform:none}
+
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,20,26,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 20px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:78vh;object-fit:contain;background:#fff;border-radius:12px;animation:zin .25s ease-out}
+.lb p{color:#fff;margin-top:14px;text-align:center;font-weight:500}
+.lb button{position:absolute;color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:50%;width:46px;height:46px;font-size:26px;cursor:pointer}
+.lb button:hover{background:var(--signal)}
+.lb .x{top:14px;right:16px}.lb .pv{left:14px;top:50%}.lb .nx{right:14px;top:50%}
+@keyframes zin{from{transform:scale(.93);opacity:0}to{transform:none;opacity:1}}
+
+@media(max-width:800px){
+.hero,.about,.card.wide,.cols{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr}
+nav .links{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="glow"></div>
+
+<nav><div class="wrap"><b>ARM.</b>
+<div class="links"><a href="#tentang">Tentang</a><a href="#proyek">Proyek</a><a href="#layanan">Layanan</a><a href="#dokumentasi">Galeri</a><a href="#kontak">Kontak</a>
+<button id="theme" aria-label="Ganti tema gelap atau terang">🌓</button></div></div></nav>
+
+<main>
+<div class="wrap">
+<div class="hero">
+  <div>
+    <div class="badge"><i></i>Terbuka untuk magang dan proyek</div>
+    <h1>Halo, saya Rakha.</h1>
+    <div class="role"><span id="typed"></span></div>
+    <p class="lead">Achmad Rakha Majid, mahasiswa Teknik Elektro UNM lulusan SMK Teknik Komputer dan Jaringan. Saya memadukan pemahaman kelistrikan dan jaringan dengan kemampuan bekerja dalam tim.</p>
+    <div class="btns"><a class="btn main" href="#proyek">Lihat proyek</a><a class="btn alt" href="#kontak">Hubungi saya</a></div>
+  </div>
+  <div>
+    <div class="stage" id="stage">
+      <div class="ring"></div><div class="blob"></div>
+      <div class="photo"><div class="frame" id="frame">
+        <img src="foto.jpg" alt="Foto Achmad Rakha Majid" onerror="this.replaceWith(document.createTextNode('ARM'))">
+      </div></div>
+      <div class="chip" style="left:0;top:12%">Instalasi Listrik</div>
+      <div class="chip" style="right:-2%;top:30%">Fiber Optic</div>
+      <div class="chip" style="left:4%;bottom:14%">Access Point</div>
+      <div class="chip" style="right:8%;bottom:3%">Python</div>
+    </div>
+    <p class="hint">Gerakkan kursor di foto, dan seret label di sekitarnya.</p>
+  </div>
+</div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<div class="wrap">
+<section id="tentang" class="reveal">
+  <h2>Tentang saya</h2>
+  <p class="sub">Dari jaringan komputer ke teknik elektro.</p>
+  <div class="about">
+    <div>
+      <p>Saya lulusan SMK Teknik Komputer dan Jaringan yang kini menempuh D4 Teknik Elektro di Universitas Negeri Makassar. Saya memadukan pemahaman teknis di bidang kelistrikan dan penggunaan Microsoft Office dengan kemampuan interpersonal yang baik.</p>
+      <p style="margin-top:12px">Saya terbiasa aktif di organisasi, sehingga mudah beradaptasi, berdedikasi, dan siap berkontribusi di lingkungan kerja.</p>
+      <div class="skills"><span>Mikrokontroler</span><span>Pemasangan Router</span><span>Instalasi Listrik</span><span>Fiber Optic</span><span>Instalasi Access Point</span><span>Microsoft Word</span><span>Microsoft PowerPoint</span><span>Microsoft Excel</span><span>Komunikasi</span><span>Adaptasi</span><span>Kerja sama tim</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-n="2">0</b><span>Magang teknisi IT</span></div>
+      <div class="stat"><b data-n="2">0</b><span>Volunteer MIWF</span></div>
+      <div class="stat"><b data-n="2">0</b><span>Organisasi diikuti</span></div>
+      <div class="stat"><b data-n="6">0</b><span>Keterampilan teknis</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="proyek" class="reveal">
+  <h2>Proyek pilihan</h2>
+  <p class="sub">Klik gambar untuk melihatnya dalam ukuran penuh.</p>
+  <div class="grid">
+    <article class="card wide">
+      <div class="thumb contain"><img src="proyek2.jpg" alt="Rangkaian elektropneumatik dua silinder di FluidSIM" onerror="this.remove()"><span class="zoom">Perbesar</span>EP</div>
+      <div class="info">
+        <h3>Sistem Pemindah Barang Dua Silinder</h3>
+        <p>Rangkaian elektropneumatik yang dirancang dan disimulasikan, lengkap dengan model 3D. Jelaskan masalah dan hasil akhirnya di sini.</p>
+        <div class="tags"><span>FluidSIM 4</span><span>AutoCAD</span></div>
+        <a href="SIMUALASI-PROJEK-UAS.zip">Lihat detail</a>
+      </div>
+    </article>
+    <article class="card wide">
+      <div class="media">
+        <div class="thumb"><img src="penyiram1.jpg" alt="Penyiram tanaman otomatis, tampak keseluruhan" onerror="this.remove()"><span class="zoom">Perbesar</span>MK</div>
+        <div class="mini">
+          <img src="penyiram2.jpg" alt="Penyiram tanaman otomatis, rangkaian mikrokontroler" onerror="this.remove()">
+          <img src="penyiram3.jpg" alt="Penyiram tanaman otomatis, Dokumentasi Validasi" onerror="this.remove()">
+          <img src="penyiram4.jpg" alt="Penyiram tanaman otomatis, Dokumentasi Validasi" onerror="this.remove()">
+        </div>
+      </div>
+      <div class="info">
+        <h3>Penyiram Tanaman Otomatis</h3>
+        <p>Tugas mata kuliah mikrokontroler: sistem yang menyiram tanaman secara otomatis. Dengan sensor kelembapan tanah, yang akan otomatis menyiram tanaman ketika tanah sedang kering.</p>
+        <div class="tags"><span>Mikrokontroler</span><span>Otomasi</span></div>
+        <a href="PenyiramanTanaman.ino">Lihat detail</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="thumb"><img src="proyek1.jpg" alt="Tampilan program komputasi di terminal" onerror="this.remove()"><span class="zoom">Perbesar</span>Py</div>
+      <div class="info">
+        <h3>Program Komputasi Sederhana</h3>
+        <p>Proyek akhir Bahasa Pemrograman, dikerjakan berkelompok dan didemokan lewat terminal.</p>
+        <div class="tags"><span>Python</span><span>Kerja tim</span></div>
+        <a href="analisis_data_cuaca.py">Lihat kode</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="media">
+        <div class="thumb"><img src="proyek3.jpg" alt="Tampilan proyek PLC" onerror="this.remove()"><span class="zoom">Perbesar</span>+</div>
+        <div class="mini">
+          <img src="proyek3-2.jpg" alt="Dokumentasi Kelompok" onerror="this.remove()">
+          <img src="proyek3-3.jpg" alt="Dokumentasi Kelompok" onerror="this.remove()">
+        </div>
+      </div>
+      <div class="info">
+        <h3>Proyek PLC</h3>
+        <p>Melakukan percobaan PLC OMRON CP1H dengan perintah counter untuk menyalakan lampu.</p>
+        <div class="tags"><span>PLC</span><span>CX-Programmer</span></div>
+        <a href="ProyekPLC.zip">Tautan</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="layanan" class="reveal">
+  <h2>Layanan freelance</h2>
+  <p class="sub">Saya menerima pekerjaan teknisi IT secara freelance di Makassar dan sekitarnya.</p>
+  <div class="svc">
+    <article><div class="ic">📡</div><h3>Pemasangan router</h3><p>Pemasangan dan pengaturan router agar jaringan rumah atau kantor siap dipakai.</p></article>
+    <article><div class="ic">📶</div><h3>Instalasi access point</h3><p>Penempatan access point supaya sinyal WiFi merata di seluruh ruangan.</p></article>
+    <article><div class="ic">🔌</div><h3>Penarikan kabel jaringan</h3><p>Pemasangan kabel jaringan dan fiber optic yang rapi dan tertata.</p></article>
+  </div>
+  <div class="btns svc-cta"><a class="btn main" href="https://wa.me/628979665441?text=Halo%20Rakha%2C%20saya%20butuh%20jasa%20teknisi%20IT." target="_blank" rel="noopener">Pesan lewat WhatsApp</a></div>
+</section>
+
+<section id="dokumentasi" class="reveal">
+  <h2>Dokumentasi kerja</h2>
+  <p class="sub">Foto dari pekerjaan di lapangan. Klik foto untuk memperbesar.</p>
+  <div class="gal">
+    <figure><div class="ph"><img src="kerja5.jpg" alt="Pemasangan router" onerror="this.closest('figure').remove()"></div><figcaption><b>Pemasangan router</b></figcaption></figure>
+    <figure><div class="ph"><img src="kerja6.jpg" alt="Instalasi access point" onerror="this.closest('figure').remove()"></div><figcaption><b>Instalasi access point</b></figcaption></figure>
+    <figure><div class="ph"><img src="kerja3.jpg" alt="Penarikan kabel jaringan" onerror="this.closest('figure').remove()"></div><figcaption><b>Penarikan kabel jaringan</b></figcaption></figure>
+    <figure><div class="ph"><img src="kerja9.jpg" alt="Kelistrikan produksi di MIWF" onerror="this.closest('figure').remove()"></div><figcaption><b>Kelistrikan produksi, MIWF</b></figcaption></figure>
+    <figure><div class="ph"><img src="kerja10.jpg" alt="Kelistrikan produksi di MIWF" onerror="this.closest('figure').remove()"></div><figcaption><b>Kelistrikan produksi, MIWF</b></figcaption></figure>
+    <figure><div class="ph"><img src="kerja11.jpg" alt="Kelistrikan produksi di MIWF" onerror="this.closest('figure').remove()"></div><figcaption><b>Kelistrikan produksi, MIWF</b></figcaption></figure>
+    <figure><div class="ph"><img src="kerja12.jpg" alt="Kelistrikan produksi di MIWF" onerror="this.closest('figure').remove()"></div><figcaption><b>Kelistrikan produksi, MIWF</b></figcaption></figure>
+    <figure><div class="ph"><img src="kerja4.jpg" alt="Kelistrikan produksi di MIWF" onerror="this.closest('figure').remove()"></div><figcaption><b>Kelistrikan produksi, MIWF</b></figcaption></figure>
+    <figure><div class="ph"><img src="kerja1.jpg" alt="Magang teknisi IT" onerror="this.closest('figure').remove()"></div><figcaption><b>Magang teknisi IT</b></figcaption></figure>
+    <figure><div class="ph"><img src="kerja2.jpg" alt="Magang teknisi IT" onerror="this.closest('figure').remove()"></div><figcaption><b>Magang teknisi IT</b></figcaption></figure>
+    <figure><div class="ph"><img src="kerja3.jpg" alt="Magang teknisi IT" onerror="this.closest('figure').remove()"></div><figcaption><b>Magang teknisi IT</b></figcaption></figure>
+    <figure><div class="ph"><img src="kerja7.jpg" alt="Dokumentasi pekerjaan lainnya" onerror="this.closest('figure').remove()"></div><figcaption><b>Pekerjaan lainnya</b></figcaption></figure>
+    <figure><div class="ph"><img src="kerja8.jpg" alt="Kelistrikan produksi di MIWF" onerror="this.closest('figure').remove()"></div><figcaption><b>Pekerjaan lainnya</b></figcaption></figure>
+  </div>
+</section>
+
+<section id="perjalanan" class="reveal">
+  <h2>Perjalanan</h2>
+  <p class="sub">Pengalaman kerja, pendidikan, dan organisasi.</p>
+  <div class="cols">
+    <div>
+      <h3>Pengalaman</h3>
+      <div class="tl">
+        <div><small>Tahun mulai - sekarang</small><b>Freelance Teknisi IT</b><p>Pemasangan router dan pengaturan jaringan untuk klien.</p></div>
+        <div><small>Mei - Juni 2026</small><b>Volunteer, MIWF 2026</b><p>Divisi Produksi (Kelistrikan), Makassar International Writers Festival.</p></div>
+        <div><small>Mei - Juni 2025</small><b>Volunteer, MIWF 2025</b><p>Divisi Produksi (Kelistrikan), Makassar International Writers Festival.</p></div>
+        <div><small>Oktober - Desember 2023</small><b>Intern Teknisi IT, PT. INET GLOBAL INDO</b></div>
+        <div><small>Juli - Oktober 2023</small><b>Intern Teknisi IT, PT. Trans Nasional Teknologi</b></div>
+      </div>
+    </div>
+    <div>
+      <h3>Pendidikan</h3>
+      <div class="tl">
+        <div><small>2024 - sekarang</small><b>Teknik Elektro (D4), Universitas Negeri Makassar</b></div>
+        <div><small>2021 - 2024</small><b>SMK Negeri 5 Makassar</b><p>Teknik Komputer dan Jaringan.</p></div>
+      </div>
+      <h3 style="margin-top:14px">Organisasi</h3>
+      <div class="tl">
+        <div><small>2023 - 2026</small><b>Armada Masjid Wahyu Kampung Luara'</b><p>Staff Bidang 1 Pendidikan dan Pelatihan.</p></div>
+        <div><small>2019 - 2020</small><b>OSIS SMP Negeri 5 Makassar</b><p>Wakil Bendahara Umum.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak" class="contact reveal">
+  <h2>Mari berkolaborasi</h2>
+  <p class="sub" style="margin-inline:auto">Punya proyek, lowongan, atau ingin berkolaborasi? Kirim pesan.</p>
+  <a class="big" href="mailto:achrakhamajid@gmail.com">achrakhamajid@gmail.com</a>
+  <div class="social"><a href="https://wa.me/628979665441" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:achrakhamajid@gmail.com">Email</a><a href="#">Makassar, Sulawesi Selatan</a></div>
+</section>
+</div>
+</main>
+
+<footer>© 2026 Achmad Rakha Majid</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Gambar penuh">
+  <button class="x" aria-label="Tutup">&times;</button>
+  <button class="pv" aria-label="Sebelumnya">&#8249;</button>
+  <button class="nx" aria-label="Berikutnya">&#8250;</button>
+  <img src="" alt=""><p></p>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+// Tema gelap/terang
+const root=document.documentElement;
+root.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+$('#theme').onclick=()=>root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+
+// Teks mengetik
+const roles=["Mahasiswa Teknik Elektro","Teknisi IT Freelance","Instalasi Listrik"];
+let r=0,c=0,del=false;const typed=$('#typed');
+(function tick(){const w=roles[r];typed.textContent=w.slice(0,c);
+ if(!del&&c===w.length){del=true;return setTimeout(tick,1400)}
+ if(del&&c===0){del=false;r=(r+1)%roles.length}
+ c+=del?-1:1;setTimeout(tick,del?40:80)})();
+
+// Foto miring + label bisa diseret
+const stage=$('#stage'),frame=$('#frame');
+stage.addEventListener('pointermove',e=>{if(e.target.classList.contains('chip'))return;
+ const b=stage.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+ frame.style.transform=`rotateY(${x*24}deg) rotateX(${-y*24}deg) scale(1.04)`});
+stage.addEventListener('pointerleave',()=>frame.style.transform='');
+$$('.chip').forEach(ch=>{let sx,sy,ox,oy,d=false;
+ ch.onpointerdown=e=>{d=true;ch.setPointerCapture(e.pointerId);const s=stage.getBoundingClientRect(),b=ch.getBoundingClientRect();
+  ox=b.left-s.left;oy=b.top-s.top;sx=e.clientX;sy=e.clientY;Object.assign(ch.style,{left:ox+'px',top:oy+'px',right:'auto',bottom:'auto'})};
+ ch.onpointermove=e=>{if(!d)return;const s=stage.getBoundingClientRect();
+  ch.style.left=Math.min(Math.max(0,ox+e.clientX-sx),s.width-ch.offsetWidth)+'px';
+  ch.style.top=Math.min(Math.max(0,oy+e.clientY-sy),s.height-ch.offsetHeight)+'px'};
+ ch.onpointerup=()=>d=false});
+
+// Kartu miring
+$$('.card').forEach(cd=>{
+ cd.addEventListener('pointermove',e=>{const b=cd.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+  cd.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-4px)`});
+ cd.addEventListener('pointerleave',()=>cd.style.transform='')});
+
+// Teks berjalan
+const items=["Mikrokontroler","Pemasangan Router","Instalasi Listrik","Fiber Optic","Access Point","Microsoft Office","Python","FluidSIM"];
+$('#track').innerHTML=[...items,...items,...items,...items].map(t=>`<span>${t}</span>`).join('');
+
+// Muncul saat scroll + angka naik
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+ e.target.classList.add('on');
+ e.target.querySelectorAll('[data-n]').forEach(n=>{const t=+n.dataset.n;let v=0;
+  const id=setInterval(()=>{n.textContent=++v;if(v>=t)clearInterval(id)},260)});
+ io.unobserve(e.target)}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+
+// Progress scroll + cahaya mengikuti kursor
+addEventListener('scroll',()=>{const h=document.documentElement;
+ $('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+addEventListener('pointermove',e=>{$('#glow').style.left=e.clientX+'px';$('#glow').style.top=e.clientY+'px'});
+
+// Lightbox dengan panah
+const lb=$('#lb'),lbImg=lb.querySelector('img'),lbCap=lb.querySelector('p');let idx=0;
+const imgs=()=>$$('.thumb img,.mini img,.gal img');
+function show(i){const l=imgs();if(!l.length)return;idx=(i+l.length)%l.length;
+ lbImg.src=l[idx].src;lbImg.alt=l[idx].alt;lbCap.textContent=l[idx].alt;lb.classList.add('open')}
+document.addEventListener('click',e=>{if(e.target.matches('.thumb img,.mini img,.gal img'))show(imgs().indexOf(e.target))});
+lb.querySelector('.x').onclick=()=>lb.classList.remove('open');
+lb.querySelector('.pv').onclick=e=>{e.stopPropagation();show(idx-1)};
+lb.querySelector('.nx').onclick=e=>{e.stopPropagation();show(idx+1)};
+lb.onclick=e=>{if(e.target===lb||e.target===lbImg)lb.classList.remove('open')};
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
+ if(e.key==='Escape')lb.classList.remove('open');
+ if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+</script>
+</body>
+</html>

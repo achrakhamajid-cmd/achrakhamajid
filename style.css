@@ -1,0 +1,13 @@
+body {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+header {
+  text-align: center;
+  .card:nth-child(2) .thumb{background:#fff}
+.card:nth-child(2) .thumb img{object-fit:contain}
+}
